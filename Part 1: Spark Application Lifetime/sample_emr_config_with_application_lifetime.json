@@ -1,0 +1,69 @@
+{
+  "Name": "<YOUR_CLUSTER_NAME>",
+  "Applications": [
+    {
+      "Name": "Spark"
+    }
+  ],
+  "LogUri": "<YOUR_S3_LOG_URI>",
+  "ReleaseLabel": "emr-6.15.0",
+   "Instances": {
+    "InstanceGroups": [
+      {
+        "Name": "Primary node",
+        "Market": "ON_DEMAND",
+        "InstanceRole": "MASTER",
+        "InstanceType": "m5.xlarge",
+        "InstanceCount": 1
+      },
+      {
+        "Name": "Core nodes",
+        "Market": "ON_DEMAND",
+        "InstanceRole": "CORE",
+        "InstanceType": "m5.xlarge",
+        "InstanceCount": 1
+      },
+      {
+        "Name": "Task node",
+        "Market": "SPOT",
+        "InstanceRole": "TASK",
+        "InstanceType": "m5.xlarge",
+        "InstanceCount": 1
+      }
+    ],
+    "KeepJobFlowAliveWhenNoSteps": true,
+    "TerminationProtected": false,
+    "Ec2SubnetId": "<YOUR_SUBNET_ID>"
+  },
+  "JobFlowRole": "<YOUR_JOBFLOW_ROLE_ARN>",
+  "ServiceRole": "<YOUR_SERVICE_ROLE_ARN>",
+  "Configurations": [
+    {
+      "Classification": "spark-defaults",
+      "Properties": {
+        "spark.app.name": "<YOUR_SPARK_APP_NAME>"
+      }
+    },
+    {
+      "Classification": "capacity-scheduler",
+      "Properties": {
+        "yarn.scheduler.capacity.root.default.default-application-lifetime": "3600"
+
+      }
+    }
+  ],
+  "Tags": [
+    {
+      "Key": "<YOUR_TAG_KEY>",
+      "Value": "<YOUR_TAG_VALUE>"
+    }
+  ],
+  "BootstrapActions": [
+    {
+      "Name": "bootstrap1",
+      "ScriptBootstrapAction": {
+        "Path": "<S3_URI>"
+      }
+    }
+  ]
+}
